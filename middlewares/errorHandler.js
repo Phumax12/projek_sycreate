@@ -14,7 +14,16 @@ function errorHandler(err, req, res, next) {
   }
 
   if (err.code === 11000) {
-    return res.status(409).json({ message: 'Username sudah digunakan' });
+    return res.status(409).json({ message: 'Data dengan nilai tersebut sudah tersedia' });
+  }
+
+  if (err.name === 'ValidationError' || err.name === 'CastError') {
+    return res.status(400).json({ message: err.message });
+  }
+
+  if (err.name === 'MidtransError' || err.ApiResponse) {
+    console.error('Midtrans API request failed:', err.message);
+    return res.status(502).json({ message: 'Layanan pembayaran sedang bermasalah' });
   }
 
   const status = err.status || 500;

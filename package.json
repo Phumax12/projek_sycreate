@@ -1,13 +1,12 @@
 {
-  "name": "restful-api-app",
+  "name": "toko-desain-digital-api",
   "version": "1.0.0",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "seed": "node seed.js",
-    "buat-admin": "node buatAdmin.js"
+    "test": "node --test",
+    "seed": "node seed.js"
   },
   "keywords": [],
   "author": "",
@@ -18,9 +17,12 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.4",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
+    "midtrans-client": "^1.4.3",
     "mongoose": "^9.11.4",
-    "mongose": "^0.0.2-security"
+    "nodemailer": "^10.6.7"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
